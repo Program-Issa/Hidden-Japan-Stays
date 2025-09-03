@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hidden Japan Stays — スポット→周辺ホテル表示</title>
+  <meta name="description" content="スポット検索→ピンをタップで30km圏のホテルを表示。ホテルピンを押すと予約ページへ移動します。" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <h1>Hidden Japan Stays</h1>
+      <div class="search">
+        <input id="search" type="text" placeholder="行きたい場所を検索（Enter可）" />
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- 利用ガイド -->
+    <section class="guide" aria-label="利用ガイド">
+      <h2>利用ガイド</h2>
+      <p>本サービスは、<strong>行きたいスポットを検索</strong>→その<strong>スポット📍をタップ</strong>すると、<strong>周辺（30km）ホテル📍</strong>が表示されます。ホテル📍を押すと<strong>そのホテルの予約ページ</strong>（公式サイトまたはGoogleマップのホテルページ）に移動します。</p>
+      <ol>
+        <li>検索欄にスポット名を入力して選択（候補を選ばなくても Enter で検索可）</li>
+        <li>地図に出たスポット📍をタップ</li>
+        <li>周辺ホテル📍が表示 → ホテル📍をタップで予約ページへ</li>
+      </ol>
+    </section>
+
+    <div id="map" aria-label="map"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <p class="disclaimer">
+      ※ 地図・検索は Google Maps JavaScript API / Places API を利用しています。
+    </p>
+  </main>
+
+  <script src="app.js"></script>
+  <!-- Google Maps（Placesライブラリ必須） -->
+  <script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAoSVCqw7xeE7J3JsMeznK-Cm3MBQJqQqE&libraries=places&callback=initMap"></script>
+</body>
+</html>
