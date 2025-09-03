@@ -4,6 +4,17 @@ const RADIUS_M = 30000; // 30km
 /* ====== Google Maps ====== */
 let map, places, autocomplete, spotMarker = null, hotelMarkers = [];
 
+/* ✅ 端末判定：モバイルは window.open を使わず同一タブ遷移にする */
+const isMobile = () => /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const openUrl = (url) => {
+  if (!url) return;
+  if (isMobile()) {
+    window.location.href = url;                 // ← モバイルはこれが確実
+  } else {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+};
+
 /* UI: トースト */
 const toast = (msg, ms=1600) => {
   const el = document.getElementById('toast');
@@ -102,7 +113,6 @@ function searchHotelsAround(centerLatLng){
           position: p.geometry.location,
           title: p.name
         });
-        // ここがポイント：マーカーを押した瞬間に予約ページへ飛ばす
         m.addListener('click', () => openHotelBookingPage(p));
         return m;
       });
@@ -117,19 +127,18 @@ function searchHotelsAround(centerLatLng){
   );
 }
 
-/* 予約ページ（公式サイト優先）を開く */
+/* 予約ページ（公式サイト優先）を開く ＝ ✅スマホは同一タブ遷移に変更 */
 function openHotelBookingPage(placeSummary){
-  // Place Details で website（公式）or url（Googleマップのホテルページ）を取得
   places.getDetails(
     { placeId: placeSummary.place_id, fields: ['website','url','name'] },
     (d, st) => {
       if (st === google.maps.places.PlacesServiceStatus.OK && d){
         const url = d.website || d.url;
-        if (url) { window.open(url, '_blank', 'noopener'); return; }
+        if (url) { openUrl(url); return; }
       }
       // 取れない場合はGoogle検索へフォールバック
       const q = encodeURIComponent(placeSummary.name || 'hotel');
-      window.open('https://www.google.com/search?q=' + q, '_blank', 'noopener');
+      openUrl('https://www.google.com/search?q=' + q);
     }
   );
 }
